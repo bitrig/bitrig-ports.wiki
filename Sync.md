@@ -37,31 +37,74 @@ $ git show
 Now, using the two hashes you worked out above (FIRST, LAST):
 
 ```Shell
-$ git co -b yourname_sync LAST
+$ git co -b YOURNAME_sync LAST
 $ git rebase --onto master -i FIRST
 ```
 
 You will now have to deal with any merge conficts.  Generally we do
-not touch the commit messages.
-
-TODO: rebase again for any new commits:
+not touch the commit messages.  It is important to get the REVISION
+correct when merging.  If the port is a new version you can safely
+delete the revision, but since the OpenBSD ports have different
+REVISIONs than bitrig ports it can be tough to get them right.
 
 Once the rebase is completed, there are several checks that are made
 before the sync branch can be pushed to master.  This is to catch
 mistakes and to make sure no MAINTAINER lines have been added since we
-do not use those.
+do not use those.  Fix any problems these two commands find and commit
+with a single commit.
 
 ```Shell
-$ cd /usr/ports
-$ find . -name Makefile | xargs grep MAINTAINER | \\
-grep -v -e 'IS_' -e '???' -e 'MAINTAINERCLEANFILES' \\
--e 'MAINTAINER_MODE' -e 'MAINTAINERS' -e 'MAKE_FLAGS'
-$ find . -name Makefile | xargs grep ^REVISION | grep -v pobj \\
+$ find . -name Makefile | xargs grep MAINTAINER | \
+grep -v -e 'IS_' -e '???' -e 'MAINTAINERCLEANFILES' \
+-e 'MAINTAINER_MODE' -e 'MAINTAINERS' -e 'MAKE_FLAGS' \
+-e 'pobj'
+$ find . -name Makefile | xargs grep ^REVISION | grep -v pobj \
 | awk -F"=" '{print $1}' | uniq -d
-$ make index
 ```
 
-TODO test build/compare
+If any new commits have gone in to master since you started this sync
+you will need to rebase against master once again.  Hopefully this one
+will not cause any conflicts.
 
-TODO push to master
+```Shell
+$ git co master
+$ git pull
+$ git co YOURNAME_sync
+$ git rebase -i master
+```
+
+Update the index.  This has the added benefit of catching any
+Makefiles that are not properly formed.
+
+```Shell
+$ make index
+$ git add INDEX
+$ git commit -m "Update INDEX"
+```
+
+You should now push your sync branch to give others a chance to review
+or test it.
+
+```Shell
+git push origin YOURNAME_sync
+```
+
+You should build all the ports that have been updated at this point to
+make sure nothing new has been broken at the very least.  It is better
+to do a full build of all ports with dpb.  You need to check that no
+new ports have broken since the most recent snapshot (we do not have a
+procedure worked out for this just yet).
+
+Now push the code to master and tag.  For the tag, use the date of the
+latest OpenBSD commit synced, not the current date.
+
+```Shell
+git co master
+git merge --ff-only YOURNAME_sync
+git tag sync_DATE
+git push origin master
+git push origin sync_DATE
+git push origin :YOURNAME_sync
+git branch -d YOURNAME_sync
+```
 
