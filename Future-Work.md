@@ -7,7 +7,7 @@ look for ideas.
        This is an ongoing task and should only be done by a project
        member.
  - [ ] Mark ALL ports that do not build with:
-        BROKEN= needs work on bitrig
+        "BROKEN= needs work on bitrig"
 	This should allow us to have a clean build with dpb (which
 	will make spotting problems much easier).
  - [ ] Fix ports marked broken.
