@@ -4,7 +4,7 @@ will switch to using xenocara here in the near future).
 
 | Sync Date | Start Commit | End Commit | Tag Name |
 |-----------|--------------|------------|----------|
-||||sync_20141219|
-||||sync_20150113|
+|2015/01/01|?|010b3be|sync_20141219|
+|2015/01/16|cc5812c|ba1a82b|sync_20150113|
 |2015/02/05|18478e4|6326bbf|sync_20150203|
 |2015/03/20|8f104bd|0f2ff2a|sync_20150303|
