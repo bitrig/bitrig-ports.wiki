@@ -25,7 +25,8 @@ Find the first and last commit you need from the openbsd branch.  The
 easiest way is to make note of the last commit you merged from
 (otherwise you have to match the date and the commit message since the
 hash will be different on the master and on openbsd branches) and then
-use git log to find the commit right after.  The
+use git log to find the commit right after.  A list of commits used in
+the previous syncs should be kept at [[Sync-Commits]].  The
 latest commit you need is probably just the most recent commit on the
 openbsd branch (unless you only want to do a partial sync).
 
