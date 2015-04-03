@@ -33,3 +33,7 @@ look for ideas.
  - [ ] Reproducable port builds.  This one is seriously in the
        wishlist category, but there has been progress on this in base
        and Debian has made progress on it in their package collection.
+ - [ ] Automated import/export (or comparison maybe) between other package
+       systems (i.e., pkgsrc, pkgng, any others?).  This is also a wishlist
+       item.
+       
