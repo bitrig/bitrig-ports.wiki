@@ -11,11 +11,13 @@ look for ideas.
 	This should allow us to have a clean build with dpb (which
 	will make spotting problems much easier).
  - [ ] Fix ports marked broken.
+ - [ ] Upstream patches (every patch we don't have to carry around is a good
+   thing).
  - [ ] Add new ports.
         In principle we are interested in any software that can be
-       redistributed freely (standard Free/OpenSource licenses) that
-       someone would find useful.  This is a great way to start if
-       there is a program you use that is not in ports.
+        redistributed freely (standard Free/OpenSource licenses) that
+        someone would find useful.  This is a great way to start if
+        there is a program you use that is not in ports.
  - [ ] arm stuff
   - [ ] Full ports build on arm.
        We have not yet done a full ports build with dpb on the arm
