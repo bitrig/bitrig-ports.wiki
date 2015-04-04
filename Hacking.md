@@ -59,7 +59,23 @@ Then it will open a list of commits messages that you can edit.
 Again, if you aren't changing anything, just save and quit.
 
 It will now replay your commits one at a time onto master.  You will
-have to fix any merge errors here.  When it gets through all of them,
+have to fix any merge errors here.
+
+If git stops on one of your commits with conflicts, find the file or
+files with the problem (it will usually both modifed)
+
+```Shell
+git status
+```
+
+Edit the file or files until they are correct then add it when done:
+
+```Shell
+git add FILE
+git rebase --continue
+```
+
+When it gets through all of them,
 you are done.  Now push your branch.  Because your branch has a
 changed history you will have to delete the remote copy first (with
 the very odd : syntax).
