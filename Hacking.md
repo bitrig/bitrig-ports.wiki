@@ -71,7 +71,13 @@ git status
 Edit the file or files until they are correct then add it when done:
 
 ```Shell
+$EDITOR FILE
 git add FILE
+```
+
+Repeat this for each file with a conflict.  When done.
+
+```Shell
 git rebase --continue
 ```
 
