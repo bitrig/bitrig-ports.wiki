@@ -32,10 +32,19 @@ such as marking serveral ports broken).  When in doubt, just ask us.
 When you are hacking on a branch it is very possible that new commits
 will be done on master before you get in.  In this case it is usually
 helpful to rebase you branch against master so it is all caught up.
+
+Git rebase rewrites your branch by taking each commit of yours and
+putting it on top of the other branch one at a time.  This way it is
+as if you started working on the updated branch rather than your old
+branch.
+
 In the example below I am assuming origin points to the
-github.com/bitrig/bitrig-ports and YOURGITHUB points to you fork.
+github.com/bitrig/bitrig-ports and YOURGITHUB points to you fork.  If
+you have any uncommitted changes it is important to run git stash
+first.
 
 ```Shell
+git stash
 git co master
 git pull origin master
 git co YOURBRANCH
@@ -51,7 +60,9 @@ Again, if you aren't changing anything, just save and quit.
 
 It will now replay your commits one at a time onto master.  You will
 have to fix any merge errors here.  When it gets through all of them,
-you are done.  Now push your branch:
+you are done.  Now push your branch.  Because your branch has a
+changed history you will have to delete the remote copy first (with
+the very odd : syntax).
 
 ```Shell
 git push YOURGITHUB :YOURBRANCH
