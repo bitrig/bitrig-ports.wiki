@@ -2,6 +2,31 @@ When complete this page should serve as a guide to hacking on the
 Bitrig ports tree.  Since we use github for ports, we can start with a
 few tips there.
 
+Normally, one checks out the ports tree in /usr.  You will need a lot
+of space there to build ports so make sure it is on a large partition
+(I have 40G for /usr on my laptop but if you only plan on working on a
+few ports and are careful about cleaning up you can get away with
+less.  You should probably clone from the github repo and then add
+your own fork as a seperate remote if you plan to make changes.  If
+you just want to build existing things then you don't have to fork and
+add the remote.
+
+```Shell
+cd /usr/
+git clone git@github.com:bitrig/bitrig-ports.git ports
+cd ports
+git remote add github git@github.com:USERNAME/bitrig-ports.git
+```
+
+You should add your user to the group wsrc and then change permissions
+on the repo you checked out so you can edit it.
+
+```Shell
+sudo usermod -G wsrc USERNAME
+sudo chgrp -R wsrc /usr/ports
+sudo find /usr/ports -type d -exec chmod g+w {} \;
+```
+
 In general it is best to start by forking the repo on github, and then
 doing you work on a branch:
 
@@ -15,7 +40,9 @@ by email (probably best to find a specific person to mail that to
 rather than the mailing list) although github is probably easiest for
 everyone.
 
-One of our goals with git is to keep a nice, clean history.  Obviously with so many ports the overall history will be less than simple to read but if you limit it to a single port:
+One of our goals with git is to keep a nice, clean history.  Obviously
+with so many ports the overall history will be less than simple to
+read but if you limit it to a single port:
 
 ```Shell
 git log CATEGORY/SOMEPORT
