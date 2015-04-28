@@ -10,6 +10,7 @@ will switch to using xenocara here in the near future).
 |2015/03/20|8f104bd|0f2ff2a|sync_20150303|
 |2015/03/22|8c65cd6|853870a|NA (intermedite sync)|
 |2015/04/09|f28e8ae04fd|87867cb1f|sync_20150323|
+|2015/04/09|a8df1695b0552|4b466655||
 
 Note: Commits 11c0c8f and 0850170 from the openbsd branch should be
 skipped in the next sync (tor update) since they were cherry-picked
