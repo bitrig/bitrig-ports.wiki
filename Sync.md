@@ -16,9 +16,9 @@ $ cd /usr/ports/
 $ git fetch --all
 $ git co master
 $ git status
-$ git merge origin/master
+$ git merge --ff-only origin/master
 $ git co openbsd
-$ git merge origin/openbsd
+$ git merge --ff-only origin/openbsd
 ```
 
 Find the first and last commit you need from the openbsd branch.  The
