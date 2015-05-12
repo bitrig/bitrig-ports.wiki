@@ -61,7 +61,7 @@ grep -v -e 'IS_' -e '???' -e 'MAINTAINERCLEANFILES' \
 -e 'pobj'
 $ find . -name Makefile | xargs grep ^REVISION | grep -v pobj \
 | awk -F"=" '{print $1}' | uniq -d
-$ find . -name Makefile | xargs grep WANTLIB | grep stdc++
+$ find . -name Makefile | xargs grep WANTLIB | grep stdc++ | grep -v estdc++
 ```
 
 If any new commits have gone in to master since you started this sync
