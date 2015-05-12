@@ -52,7 +52,8 @@ Once the rebase is completed, there are several checks that are made
 before the sync branch can be pushed to master.  This is to catch
 mistakes and to make sure no MAINTAINER lines have been added since we
 do not use those.  Fix any problems these two commands find and commit
-with a single commit.
+with a single commit.  stdc++ should not be in any WANTLIBs (and
+should be replaced with c++ c++abi).
 
 ```Shell
 $ find . -name Makefile | xargs grep MAINTAINER | \
