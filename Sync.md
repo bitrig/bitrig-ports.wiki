@@ -31,8 +31,9 @@ latest commit you need is probably just the most recent commit on the
 openbsd branch (unless you only want to do a partial sync).
 
 ```Shell
-$ git log --reverse PREVIOUSMERGE..openbsd | head
-$ git show
+$ git co openbsd
+$ git log --reverse PREVIOUSMERGE..openbsd | head #FIRST
+$ git show #LAST
 ```
 
 Now, using the two hashes you worked out above (FIRST, LAST):
