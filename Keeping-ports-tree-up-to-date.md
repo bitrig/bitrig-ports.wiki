@@ -1,6 +1,6 @@
 ## The 1st time
 
-As a user you can keep your port tree up to date by using the following commands the first if you ports tree does not yet exist:
+As a user you might want to keep your local ports tree up to date with the official Bitrig ports repository and you can do very easily by using the following commands the first if you ports tree does not yet exist:
 
 > cd /usr/
 >
