@@ -2,9 +2,9 @@ When complete this page should serve as a guide to hacking on the
 Bitrig ports tree.  Since we use github for ports, we can start with a
 few tips there.
 
-Normally, one checks out the ports tree in /usr.  You will need a lot
+Normally, one checks out the ports tree in `/usr`.  You will need a lot
 of space there to build ports so make sure it is on a large partition
-(I have 40G for /usr on my laptop but if you only plan on working on a
+(I have `40G` for `/usr` on my laptop but if you only plan on working on a
 few ports and are careful about cleaning up you can get away with
 less.  You should probably clone from the github repo and then add
 your own fork as a seperate remote if you plan to make changes.  If
