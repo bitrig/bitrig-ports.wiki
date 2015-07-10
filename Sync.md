@@ -32,7 +32,7 @@ openbsd branch (unless you only want to do a partial sync).
 
 ```Shell
 $ git co openbsd
-$ git log --reverse PREVIOUSMERGE..openbsd | head #FIRST
+$ git log --reverse --ancestry-path PREVIOUSMERGELAST..openbsd | head #FIRST
 $ git show #LAST
 ```
 
