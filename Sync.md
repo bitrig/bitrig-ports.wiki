@@ -65,6 +65,7 @@ $ find . -name Makefile | xargs grep ^REVISION | grep -v pobj \
 | awk -F"=" '{print $1}' | uniq -d
 $ find . -name Makefile | grep -v portcheck | xargs grep WANTLIB \
 | grep stdc++ | grep -v estdc++
+$ make clean
 ```
 
 If any new commits have gone in to master since you started this sync
