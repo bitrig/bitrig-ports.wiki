@@ -13,5 +13,6 @@ will switch to using xenocara here in the near future).
 |2015/04/09|a8df1695b0552|4b466655|NA (intermediate sync)|
 |2015/05/20|238456b136618|8ff91c230603227edfe0|NA (intermediate sync)|
 |2015/07/23|8dbfb63|8285e3b8376797|NA (intermediate sync)|
-|2015/07/30|0953fba562b8572e1|16e31a312698d||
+|2015/07/30|0953fba562b8572e1|16e31a312698d|NA (intermediat sync)|
+|2015/09/16|1765fe007c092|441641a9822c0|?|
 
