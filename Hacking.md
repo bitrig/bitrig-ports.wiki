@@ -110,12 +110,10 @@ git rebase --continue
 
 When it gets through all of them,
 you are done.  Now push your branch.  Because your branch has a
-changed history you will have to delete the remote copy first (with
-the very odd : syntax).
+changed history you will have to force push your branch (this is the ONLY time force pushing is a good idea).
 
 ```Shell
-git push YOURGITHUB :YOURBRANCH
-git push YOURGITHUB YOURBRANCH
+git push YOURGITHUB YOURBRANCH --force
 ```
 
 And now you are ready for more hacking or to do the PR.
