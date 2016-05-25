@@ -31,7 +31,7 @@ In general it is best to start by forking the repo on github, and then
 doing you work on a branch:
 
 ```Shell
- git co -b YOURNAME_WHAT_YOU_ARE_DOING.
+ git checkout -b YOURNAME_WHAT_YOU_ARE_DOING.
 ```
 
 When ready you can then do a Pull Reguest through the github webpage
@@ -72,9 +72,9 @@ first.
 
 ```Shell
 git stash
-git co master
+git checkout master
 git pull origin master
-git co YOURBRANCH
+git checkout YOURBRANCH
 git rebase -i master
 ```
 
